@@ -1,0 +1,13 @@
+server:
+  port: 8081
+spring:
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://localhost:5435/credit_card_flow_db
+    username: postgres
+    password: postgres
+camunda:
+  bpm:
+    admin-user:
+      id: demo
+      password: demo
