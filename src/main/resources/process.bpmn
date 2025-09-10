@@ -3,7 +3,7 @@
   <bpmn:process id="credit-card-flow-process" isExecutable="true" camunda:historyTimeToLive="180">
     <bpmn:startEvent id="StartEvent_1">
       <bpmn:extensionElements>
-        <camunda:executionListener delegateExpression="${StartProcess}" event="start" />
+        <camunda:executionListener delegateExpression="${startProcess}" event="start" />
       </bpmn:extensionElements>
       <bpmn:outgoing>SequenceFlow_1fp17al</bpmn:outgoing>
     </bpmn:startEvent>

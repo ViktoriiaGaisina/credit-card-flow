@@ -1,4 +1,4 @@
-package com.example.bpm.listener;
+package com.example.workflow.bpm.listener;
 
 import com.example.workflow.dto.CreditApplicationDto;
 import com.example.workflow.service.ExecutionHelperService;
@@ -10,7 +10,7 @@ import org.springframework.stereotype.Component;
 import static com.example.workflow.constant.ProcessVariables.CHANNEL;
 import static com.example.workflow.constant.ProcessVariables.CREDIT_APPLICATION;
 
-@Component("StartProcess")
+@Component("startProcess")
 @RequiredArgsConstructor
 public class StartProcessListener implements ExecutionListener {
     private final ExecutionHelperService executionHelperService;
