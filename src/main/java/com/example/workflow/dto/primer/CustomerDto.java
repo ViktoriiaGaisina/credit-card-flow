@@ -1,16 +1,14 @@
-package com.example.workflow.dto.statusDto;
+package com.example.workflow.dto.primer;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
-import lombok.Builder;
 import lombok.Data;
 
 @Data
 @JsonIgnoreProperties(ignoreUnknown = true)
 @JsonInclude(JsonInclude.Include.NON_NULL)
-@Builder
-public class StatusDto {
+public class CustomerDto {
     private String id;
-    private String status;
-    private String stage;
+    private String fullName;
+    private String emailAddress;
 }

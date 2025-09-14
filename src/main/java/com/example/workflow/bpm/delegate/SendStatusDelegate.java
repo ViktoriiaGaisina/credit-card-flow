@@ -1,6 +1,6 @@
 package com.example.workflow.bpm.delegate;
 
-import com.example.workflow.dto.statusDto.StatusDto;
+import com.example.workflow.dto.statusDto.StatusStageDto;
 import lombok.RequiredArgsConstructor;
 import org.camunda.bpm.engine.delegate.DelegateExecution;
 import org.camunda.bpm.engine.delegate.JavaDelegate;
@@ -14,7 +14,8 @@ public class SendStatusDelegate implements JavaDelegate {
     public void execute(DelegateExecution execution) throws Exception {
         String status = (String) execution.getVariableLocal("status");
         String stage = (String) execution.getVariableLocal("stage");
-        StatusDto statusDto = StatusDto.builder()
+
+        StatusStageDto statusStageDto = StatusStageDto.builder()
                 .id(execution.getProcessBusinessKey())
                 .status(status)
                 .stage(stage)
