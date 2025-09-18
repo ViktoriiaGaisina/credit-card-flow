@@ -6,8 +6,24 @@ spring:
     url: jdbc:postgresql://localhost:5435/credit_card_flow_db
     username: postgres
     password: postgres
+  cloud :
+    stream :
+      kafka :
+        binder :
+          brokers: localhost:29092
+        configuration:
+          security:
+            protocol: PLAINTEXT
+      bindings:
+        stage-status-producer-out-0:
+          destination: credit-card-flow-stage-status-topic
+          contentType: application/json
 camunda:
   bpm:
     admin-user:
       id: demo
       password: demo
+
+
+
+

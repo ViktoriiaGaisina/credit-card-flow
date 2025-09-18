@@ -1,65 +1,51 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:camunda="http://camunda.org/schema/1.0/bpmn" id="Definitions_0fr9mxs" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.31.0">
-  <bpmn:process id="credit-card-flow-process" isExecutable="true" camunda:historyTimeToLive="180">
+  <bpmn:process id="credit-card-flow-process" name="Решение по выдаче кредитов" isExecutable="true" camunda:historyTimeToLive="180">
     <bpmn:startEvent id="StartEvent_1">
-      <bpmn:extensionElements>
-        <camunda:executionListener delegateExpression="${startProcess}" event="start" />
-      </bpmn:extensionElements>
-      <bpmn:outgoing>SequenceFlow_1fp17al</bpmn:outgoing>
-    </bpmn:startEvent>
-    <bpmn:sequenceFlow id="SequenceFlow_1fp17al" sourceRef="StartEvent_1" targetRef="Activity_0380imk" />
-    <bpmn:endEvent id="EndEvent_0x6ir2l">
-      <bpmn:incoming>Flow_0wm1fb8</bpmn:incoming>
-    </bpmn:endEvent>
-    <bpmn:sequenceFlow id="SequenceFlow_16gzt2m" sourceRef="say-hello" targetRef="Activity_08krfbk" />
-    <bpmn:serviceTask id="say-hello" name="Say hello to&#10;demo" camunda:asyncBefore="true" camunda:delegateExpression="${hello}">
       <bpmn:extensionElements />
-      <bpmn:incoming>Flow_16reh08</bpmn:incoming>
-      <bpmn:outgoing>SequenceFlow_16gzt2m</bpmn:outgoing>
-    </bpmn:serviceTask>
-    <bpmn:serviceTask id="Activity_0380imk" camunda:delegateExpression="${new}">
-      <bpmn:incoming>SequenceFlow_1fp17al</bpmn:incoming>
-      <bpmn:outgoing>Flow_16reh08</bpmn:outgoing>
-    </bpmn:serviceTask>
-    <bpmn:sequenceFlow id="Flow_16reh08" sourceRef="Activity_0380imk" targetRef="say-hello" />
-    <bpmn:sequenceFlow id="Flow_0wm1fb8" sourceRef="Activity_08krfbk" targetRef="EndEvent_0x6ir2l" />
-    <bpmn:userTask id="Activity_08krfbk">
-      <bpmn:incoming>SequenceFlow_16gzt2m</bpmn:incoming>
-      <bpmn:outgoing>Flow_0wm1fb8</bpmn:outgoing>
+      <bpmn:outgoing>Flow_1gee4qk</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:endEvent id="EndEvent_0x6ir2l">
+      <bpmn:incoming>Flow_0relof7</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:businessRuleTask id="Activity_09crdb3" name="Решение по выдаче кредитов" camunda:asyncBefore="true" camunda:resultVariable="decision" camunda:decisionRef="kredit-decision" camunda:mapDecisionResult="singleEntry">
+      <bpmn:incoming>Flow_1gee4qk</bpmn:incoming>
+      <bpmn:outgoing>Flow_0bbs2qc</bpmn:outgoing>
+    </bpmn:businessRuleTask>
+    <bpmn:sequenceFlow id="Flow_1gee4qk" sourceRef="StartEvent_1" targetRef="Activity_09crdb3" />
+    <bpmn:sequenceFlow id="Flow_0bbs2qc" sourceRef="Activity_09crdb3" targetRef="Activity_0ggzkii" />
+    <bpmn:sequenceFlow id="Flow_0relof7" sourceRef="Activity_0ggzkii" targetRef="EndEvent_0x6ir2l" />
+    <bpmn:userTask id="Activity_0ggzkii" camunda:asyncBefore="true">
+      <bpmn:incoming>Flow_0bbs2qc</bpmn:incoming>
+      <bpmn:outgoing>Flow_0relof7</bpmn:outgoing>
     </bpmn:userTask>
   </bpmn:process>
   <bpmndi:BPMNDiagram id="BPMNDiagram_1">
     <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="credit-card-flow-process">
-      <bpmndi:BPMNShape id="Activity_1574dh0_di" bpmnElement="say-hello">
-        <dc:Bounds x="500" y="77" width="100" height="80" />
-      </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="_BPMNShape_StartEvent_2" bpmnElement="StartEvent_1">
-        <dc:Bounds x="152" y="99" width="36" height="36" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Activity_0nhncmd_di" bpmnElement="Activity_0380imk">
-        <dc:Bounds x="290" y="77" width="100" height="80" />
+        <dc:Bounds x="152" y="112" width="36" height="36" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="EndEvent_0x6ir2l_di" bpmnElement="EndEvent_0x6ir2l">
-        <dc:Bounds x="912" y="99" width="36" height="36" />
+        <dc:Bounds x="912" y="112" width="36" height="36" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Activity_1r3p2s5_di" bpmnElement="Activity_08krfbk">
-        <dc:Bounds x="690" y="77" width="100" height="80" />
+      <bpmndi:BPMNShape id="Activity_09crdb3_di" bpmnElement="Activity_09crdb3">
+        <dc:Bounds x="480" y="90" width="100" height="80" />
+        <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNEdge id="SequenceFlow_1fp17al_di" bpmnElement="SequenceFlow_1fp17al">
-        <di:waypoint x="188" y="117" />
-        <di:waypoint x="290" y="117" />
+      <bpmndi:BPMNShape id="Activity_0b6d6st_di" bpmnElement="Activity_0ggzkii">
+        <dc:Bounds x="670" y="90" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_1gee4qk_di" bpmnElement="Flow_1gee4qk">
+        <di:waypoint x="188" y="130" />
+        <di:waypoint x="480" y="130" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="SequenceFlow_16gzt2m_di" bpmnElement="SequenceFlow_16gzt2m">
-        <di:waypoint x="600" y="117" />
-        <di:waypoint x="690" y="117" />
+      <bpmndi:BPMNEdge id="Flow_0bbs2qc_di" bpmnElement="Flow_0bbs2qc">
+        <di:waypoint x="580" y="130" />
+        <di:waypoint x="670" y="130" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_16reh08_di" bpmnElement="Flow_16reh08">
-        <di:waypoint x="390" y="117" />
-        <di:waypoint x="500" y="117" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_0wm1fb8_di" bpmnElement="Flow_0wm1fb8">
-        <di:waypoint x="790" y="117" />
-        <di:waypoint x="912" y="117" />
+      <bpmndi:BPMNEdge id="Flow_0relof7_di" bpmnElement="Flow_0relof7">
+        <di:waypoint x="770" y="130" />
+        <di:waypoint x="912" y="130" />
       </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>

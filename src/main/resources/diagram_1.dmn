@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:modeler="http://camunda.org/schema/modeler/1.0" xmlns:biodi="http://bpmn.io/schema/dmn/biodi/2.0" xmlns:camunda="http://camunda.org/schema/1.0/dmn" id="kredit-decision-dmn" name="Решение по кредиту" namespace="http://camunda.org/schema/1.0/dmn" exporter="Camunda Modeler" exporterVersion="5.31.0" modeler:executionPlatform="Camunda Platform" modeler:executionPlatformVersion="7.22.0">
+  <decision id="kredit-decision" name="Решение по выдаче кредитов" camunda:historyTimeToLive="180">
+    <decisionTable id="DecisionTable_0yuyq6z" hitPolicy="FIRST">
+      <input id="Input_1" label="Скоринг балл" biodi:width="192">
+        <inputExpression id="InputExpression_1" typeRef="integer" expressionLanguage="feel">
+          <text>Scorе</text>
+        </inputExpression>
+      </input>
+      <input id="InputClause_0lspnd5" label="Доход &#62;50тысяч">
+        <inputExpression id="LiteralExpression_0fspovt" typeRef="boolean">
+          <text>highIncome</text>
+        </inputExpression>
+      </input>
+      <output id="Output_1" label="Решение" name="decision" typeRef="boolean" />
+      <rule id="DecisionRule_1l71aur">
+        <inputEntry id="UnaryTests_0gspcp1">
+          <text>&gt;=80</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1bpx193">
+          <text>true</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_1sl6ofe">
+          <text>true</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_0ttheh4">
+        <inputEntry id="UnaryTests_0qg56i3">
+          <text>&gt;=80</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1lmrnw7">
+          <text>false</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_1k9m0rx">
+          <text>true</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_1nkau38">
+        <inputEntry id="UnaryTests_1uwvzlo">
+          <text>&gt;=60</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1ylyta3">
+          <text>true</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_15vz0p2">
+          <text>true</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_0ui4z4h">
+        <inputEntry id="UnaryTests_0xwb09x">
+          <text>&gt;=60</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0alp70d">
+          <text>false</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_1mxm1zt">
+          <text>false</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_1cbv0i8">
+        <inputEntry id="UnaryTests_02eankt">
+          <text>&lt;60</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_14nqafg">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_10b3qrq">
+          <text>false</text>
+        </outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <dmndi:DMNDI>
+    <dmndi:DMNDiagram>
+      <dmndi:DMNShape dmnElementRef="kredit-decision">
+        <dc:Bounds height="80" width="180" x="160" y="120" />
+      </dmndi:DMNShape>
+    </dmndi:DMNDiagram>
+  </dmndi:DMNDI>
+</definitions>

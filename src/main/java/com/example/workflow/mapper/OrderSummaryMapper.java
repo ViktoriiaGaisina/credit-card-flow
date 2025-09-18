@@ -22,7 +22,7 @@ public abstract class OrderSummaryMapper {
     @Mapping(target = "customerEmail", source = "customer.emailAddress")
     @Mapping(target = "totalItems", source = "items", qualifiedByName = "toTotalQuantity")
     @Mapping(target = "totalAmount", source = "items", qualifiedByName = "toTotal")
-    @Mapping(target = "itemSummaries.name", source = "items")
+    @Mapping(target = "itemSummaries", source = "items")
     public abstract OrderSummaryDto toOrderSummaryDto(OrderDto orderDto);
 
 
